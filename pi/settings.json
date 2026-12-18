@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "1.6.0",
+  "lastChangelogVersion": "1.10.0",
   "theme": "light/dark",
   "defaultProvider": "opencode-go",
   "defaultModel": "claude-haiku-5-5",
@@ -11,5 +11,10 @@
     "npm:pi-ask-user-question",
     "npm:pi-btw",
     "npm:pi-tasks"
-  ]
+  ],
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-tasks\",\"scope\":\"user\"}": "0.3.1"
+  }
 }
