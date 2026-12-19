@@ -7,6 +7,8 @@ Config root: `~/.pi/agent/` (project-level equivalent: `.pi/` in a repo).
 | `settings.json` | `~/.pi/agent/settings.json` | Model, thinking level, theme, and the `packages` list. |
 | `agents/` | `~/.pi/agent/agents/` | Subagent definitions for pi-subagents (`researcher`). |
 
+pi writes machine-local update state (`lastChangelogVersion`, `extensionChangelogVersions`) into `settings.json` when pi or a package updates. Those keys are not configuration: `.gitattributes` routes the file through `scripts/settings-filter.py`, a git clean filter that strips them from the tracked blob while the live file keeps them, so diffs stay clean. `install.sh` configures the filter for the clone.
+
 `AGENTS.md` is linked from `shared/AGENTS.md`, and shared skills are merged into `~/.pi/agent/skills/`.
 
 The default model is `claude-haiku-5-5` with thinking `high`, served through the `opencode-go` provider, so pi needs an opencode-go login (`/login`) on each machine.
@@ -37,7 +39,7 @@ The downloaded code lands in `~/.pi/agent/npm/` and `~/.pi/agent/git/`, which ar
 | `npm:pi-tasks` | Task plans that survive compaction and crashes, resumable via `/task-resume`. |
 | `npm:pi-web-access` | Web search and page fetch. Keyless by default; optional provider keys go in `~/.pi/agent/web-search.json`, never in `settings.json`. |
 
-`agents/researcher.md` loads pi-web-access into its child sessions by path, so keep that package if you keep the researcher.
+`agents/researcher.md` loads pi-web-access into its child sessions by package directory (resolved through the package's own manifest, not a hardcoded build path), so keep that package if you keep the researcher.
 
 ## First run on a new machine
 

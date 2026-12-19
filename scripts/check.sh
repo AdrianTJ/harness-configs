@@ -22,6 +22,11 @@ bash scripts/check-manifest.sh
 echo "== tracked settings stay free of app-injected config"
 python3 scripts/check-settings.py
 
+echo "== pi settings filter strips machine state"
+printf '%s' '{"theme":"dark","lastChangelogVersion":"9.9.9","extensionChangelogVersions":{"k":"1"}}' \
+  | python3 scripts/settings-filter.py \
+  | python3 -c 'import json, sys; assert json.load(sys.stdin) == {"theme": "dark"}'
+
 echo "== skill frontmatter"
 python3 scripts/validate-skills.py
 

@@ -220,12 +220,18 @@ while read -r harness mode src tgt _rest; do
   process "$harness" "$mode" "$src" "$tgt"
 done < "$MANIFEST"
 
-# Enable the repo's pre-push hook for this clone (idempotent).
+# Enable the repo's pre-push hook and pi settings clean filter for this clone
+# (idempotent). The filter keeps machine-local pi update state out of diffs.
 if [[ "$ACTION" == "install" && -z "${HARNESS_CONFIGS_SMOKE_TEST:-}" ]] && command -v git >/dev/null 2>&1 \
    && git -C "$REPO_DIR" rev-parse --git-dir >/dev/null 2>&1; then
   if [[ "$(git -C "$REPO_DIR" config --get core.hooksPath 2>/dev/null || true)" != ".githooks" ]]; then
     run git -C "$REPO_DIR" config core.hooksPath .githooks
     say "$C_OK" "config" "git core.hooksPath" ".githooks"
+  fi
+  filter_cmd="python3 \"$REPO_DIR/scripts/settings-filter.py\""
+  if [[ "$(git -C "$REPO_DIR" config --get filter.pi-settings.clean 2>/dev/null || true)" != "$filter_cmd" ]]; then
+    run git -C "$REPO_DIR" config filter.pi-settings.clean "$filter_cmd"
+    say "$C_OK" "config" "git filter.pi-settings.clean" "scripts/settings-filter.py"
   fi
 fi
 
