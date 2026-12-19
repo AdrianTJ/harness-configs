@@ -220,6 +220,15 @@ while read -r harness mode src tgt _rest; do
   process "$harness" "$mode" "$src" "$tgt"
 done < "$MANIFEST"
 
+# Enable the repo's pre-push hook for this clone (idempotent).
+if [[ "$ACTION" == "install" && -z "${HARNESS_CONFIGS_SMOKE_TEST:-}" ]] && command -v git >/dev/null 2>&1 \
+   && git -C "$REPO_DIR" rev-parse --git-dir >/dev/null 2>&1; then
+  if [[ "$(git -C "$REPO_DIR" config --get core.hooksPath 2>/dev/null || true)" != ".githooks" ]]; then
+    run git -C "$REPO_DIR" config core.hooksPath .githooks
+    say "$C_OK" "config" "git core.hooksPath" ".githooks"
+  fi
+fi
+
 if [[ "$ACTION" == "status" ]]; then linked_label="would link"; else linked_label="linked"; fi
 printf '\n%s %s, %s already ok, %s skipped, %s need attention' \
   "$n_linked" "$linked_label" "$n_ok" "$n_skipped" "$n_conflict"
