@@ -13,4 +13,4 @@ Keep `AGENTS.md` harness-neutral and short.
 
 One directory per skill, each with a `SKILL.md` whose frontmatter has `name` (matching the directory) and `description`. A skill may also set `disable-model-invocation: true` to make it user-invoked only. `scripts/validate-skills.py` and `scripts/check-skill-refs.sh` check this in CI.
 
-Current set: `harness-configs`, `log-decision`, `sync-docs`, `write-skill`, all written for this repo. Upstream skills that need no adaptation are installed per machine with `npx skills add`, not vendored here.
+Current set: `conventions` (house style for Markdown and docs) and `harness-configs` (deploying this repo's configs), both written here. Upstream skills that need no adaptation are installed per machine with `npx skills add`, not vendored here.

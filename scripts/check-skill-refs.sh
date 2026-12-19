@@ -10,7 +10,7 @@ for d in shared/skills/*/; do
     echo "OK   $d (skills-ref)"
   elif grep -q 'Unexpected fields in frontmatter: disable-model-invocation' <<<"$out" \
     && [[ "$(grep -c '^  - ' <<<"$out")" == 1 ]]; then
-    # Allowed deviation: the user-invoked-only flag (see write-skill) is a
+    # Allowed deviation: the user-invoked-only flag is a
     # host convention. Any skill may carry exactly this one extra field;
     # anything else still fails.
     echo "OK   $d (skills-ref, user-invoked-only flag)"
