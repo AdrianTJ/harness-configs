@@ -7,6 +7,8 @@ Config root: `~/.pi/agent/` (project-level equivalent: `.pi/` in a repo).
 | `settings.json` | `~/.pi/agent/settings.json` | Model, thinking level, theme, and the `packages` list. |
 | `agents/` | `~/.pi/agent/agents/` | Subagent definitions for pi-subagents (`researcher`). |
 
+pi writes machine-local update state (`lastChangelogVersion`, `extensionChangelogVersions`) into `settings.json` when pi or a package updates. Those keys are not configuration: `.gitattributes` routes the file through `scripts/settings-filter.py`, a git clean filter that strips them from the tracked blob while the live file keeps them, so diffs stay clean. `install.sh` configures the filter for the clone.
+
 `AGENTS.md` is linked from `shared/AGENTS.md`, and shared skills are merged into `~/.pi/agent/skills/`.
 
 The default model is `claude-haiku-5-5` with thinking `high`, served through the `opencode-go` provider, so pi needs an opencode-go login (`/login`) on each machine.
