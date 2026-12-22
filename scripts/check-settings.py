@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MAX_SETTINGS_BYTES = 8192
 APP_NAMES = re.compile(r"orca|herdr|cmux|paseo", re.IGNORECASE)
 STATE_KEYS = ("lastChangelogVersion", "extensionChangelogVersions")
-SETTINGS = ["pi/settings.json"]
+SETTINGS = ["pi/settings.json", "claude-code/settings.json"]
 
 
 def staged_text(rel: str):

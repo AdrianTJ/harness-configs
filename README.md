@@ -12,7 +12,7 @@ harness-configs/
 │   ├── AGENTS.md      global instructions, deployed to every harness
 │   └── skills/        Agent Skills, deployed to pi and Claude Code
 ├── pi/              → ~/.pi/agent/
-└── claude-code/     → ~/.claude/  (CLAUDE.md only)
+└── claude-code/     → ~/.claude/  (CLAUDE.md, settings.json)
 ```
 
 codex gets `shared/AGENTS.md` and nothing else.
@@ -34,7 +34,7 @@ Nothing outside `links.conf` is ever touched. A real file already at a target pa
 Every harness keeps credentials and state next to its config, so the manifest links individual files and directories, never whole config roots:
 
 - pi: `sessions/`, `trust.json`, `auth.json`, `models.json`, `git/`, `npm/`
-- Claude Code: `settings.json`, `.credentials.json`, `history.jsonl`, `projects/`, `settings.local.json`
+- Claude Code: `.credentials.json`, `history.jsonl`, `projects/`, `settings.local.json`
 - codex: everything but `AGENTS.md`
 
 ## Adding something new

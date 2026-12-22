@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(~/.ssh/**)",
+      "Read(~/.aws/**)",
+      "Read(~/.gnupg/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Read(~/.pi/agent/auth.json)",
+      "Read(~/.codex/auth.json)"
+    ]
+  },
+  "autoMode": {
+    "environment": [
+      "$defaults",
+      "Source control: the AdrianTJ and plicara accounts on GitHub and every repo under them"
+    ],
+    "soft_deny": [
+      "$defaults",
+      "Publishing a package to PyPI or any other registry needs an explicit request",
+      "Deploying or publishing a website (plicara.ai, adriantj.github.io) needs an explicit request",
+      "Paid inference runs and long training runs need an explicit request, because they cost money"
+    ],
+    "hard_deny": [
+      "$defaults",
+      "Never copy an API key or token from the environment into a file, commit, log or message"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "autoAllowBashIfSandboxed": false,
+    "allowUnsandboxedCommands": false,
+    "failIfUnavailable": true
+  }
+}

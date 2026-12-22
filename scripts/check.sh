@@ -52,7 +52,7 @@ trap 'rm -rf "$smoke_home" "$conflict_home" "$unlink_home" "$dry_home"' EXIT
 export HARNESS_CONFIGS_SMOKE_TEST=1
 
 HOME="$smoke_home" XDG_CONFIG_HOME="$smoke_home/.config" ./install.sh --harness pi --harness claude-code --harness codex >/dev/null
-for f in .pi/agent/settings.json .pi/agent/AGENTS.md .pi/agent/agents/researcher.md .pi/agent/skills/conventions .pi/agent/skills/harness-configs .claude/CLAUDE.md .claude/AGENTS.md .claude/skills/conventions .claude/skills/harness-configs .codex/AGENTS.md; do
+for f in .pi/agent/settings.json .pi/agent/AGENTS.md .pi/agent/agents/researcher.md .pi/agent/skills/conventions .pi/agent/skills/harness-configs .claude/CLAUDE.md .claude/AGENTS.md .claude/settings.json .claude/skills/conventions .claude/skills/harness-configs .codex/AGENTS.md; do
   [[ -L "$smoke_home/$f" && -e "$smoke_home/$f" ]] || { echo "not linked or dangling: ~/$f" >&2; exit 1; }
 done
 second_log="$smoke_home/second-run.log"
